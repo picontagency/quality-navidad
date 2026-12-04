@@ -318,6 +318,7 @@ html.con-intro{overflow:hidden}
 <body>
 <div id="intro" aria-hidden="true"><div class="sl acerca" style="--p:30%;background-image:url(001_a8048ace08.webp);animation-delay:0.00s"></div><div class="sl aleja" style="--p:36%;background-image:url(002_766e730b5b.webp);animation-delay:0.55s"></div><div class="sl acerca" style="--p:70%;background-image:url(003_45038a6493.webp);animation-delay:1.10s"></div><div class="sl aleja" style="--p:54%;background-image:url(004_022e14e6bc.webp);animation-delay:1.65s"></div><div class="sl doble acerca" style="--p:50%;background-image:url(005_a6c86b46aa.webp);animation-delay:2.20s"></div><div class="velo"></div><div class="ilogo"><span class="logo-mark">Q</span><span><b>Quality Muebles</b><i>Esta Navidad, regala hogar</i></span></div><button id="saltar" type="button">Saltar</button></div>
 
+<audio id="carol" preload="auto" playsinline src="carol.mp3"></audio>
 <button class="son" id="son" aria-label="Música navideña" onclick="CAROL.toggle()">🔔 <span id="son-t">Música</span></button>
 <div class="demo-tag">DEMO · <b>Propuesta PiconT</b></div>
 <div class="promo">
@@ -757,25 +758,17 @@ if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){d.remove();retu
 try{sessionStorage.setItem(k,'1')}catch(e){}document.documentElement.classList.add('con-intro');
 var hecho=false;function fin(){if(hecho)return;hecho=true;d.classList.add('fuera');document.documentElement.classList.remove('con-intro');setTimeout(function(){d.remove()},750)}
 d.onclick=fin;setTimeout(fin,4000)})();
-/* Carol of the Bells (Shchedryk, M. Leontovych, 1916, dominio público), campanitas sintetizadas */
-const CAROL=(function(){let ctx,out,sonando=false,yaSono=false,fin=null;
-const N={D3:146.83,Eb3:155.56,F3:174.61,G3:196,G4:392,A4:440,Bb4:466.16,C5:523.25,D5:587.33,G5:783.99};
-function campana(t,f,dur,v){[[1,1],[2.01,.32],[3.0,.14],[4.18,.07]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur/(m>1?m*.8:1));o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.1)})}
-function toca(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
-out=ctx.createGain();out.gain.value=.0001;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;out.connect(lp);lp.connect(ctx.destination);
-const t0=ctx.currentTime+.08,q=.3;out.gain.exponentialRampToValueAtTime(.22,t0+.05);
-const fig=[['Bb4',0,q],['A4',q,q/2],['Bb4',q*1.5,q/2],['G4',q*2,q]],alta=[['D5',0,q],['C5',q,q/2],['D5',q*1.5,q/2],['Bb4',q*2,q]],bajos=['G3','G3','G3','G3','G3','F3','Eb3','D3'];
-for(let c=0;c<8;c++){const tb=t0+c*q*3;fig.forEach(([n,d])=>campana(tb+d,N[n],1.1,.5));if(c>=4)alta.forEach(([n,d])=>campana(tb+d,N[n],1.2,.32));campana(tb,N[bajos[c]],2.2,.35)}
-const tf=t0+8*q*3;[['G4',0],['Bb4',.14],['D5',.28],['G5',.46]].forEach(([n,d])=>campana(tf+d,N[n],2.6,.5));campana(tf,N.G3,3,.4);
-out.gain.setValueAtTime(.22,tf+1.6);out.gain.exponentialRampToValueAtTime(.0001,tf+3.2);
-sonando=true;yaSono=true;marca(true);clearTimeout(fin);fin=setTimeout(()=>{sonando=false;marca(false)},(tf-ctx.currentTime+3.3)*1000)}
-function calla(){if(out){out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(out.gain.value,ctx.currentTime);out.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.25)}sonando=false;marca(false)}
+/* Carol of the Bells (Shchedryk, M. Leontovych, 1916, dominio público): campanitas en archivo de audio para que suene también en iPhone y Android */
+const CAROL=(function(){const au=document.getElementById('carol');let ya=false;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
 function marca(on){const b=document.getElementById('son');if(b){b.classList.toggle('on',on);document.getElementById('son-t').textContent=on?'Silenciar':'Música'}}
-function primero(e){if(e&&e.target&&e.target.closest&&e.target.closest('#son'))return;quitar();if(!yaSono)try{toca()}catch(_){}}
-function quitar(){['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,primero,true))}
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,primero,true));
-return{toggle(){quitar();sonando?calla():toca()}}})();
+au.addEventListener('play',()=>marca(true));au.addEventListener('pause',()=>marca(false));au.addEventListener('ended',()=>marca(false));
+function toca(){au.currentTime=0;au.volume=.8;const p=au.play();if(p&&p.catch)p.catch(()=>marca(false));ya=true}
+const EV=['click','touchend','keydown'];
+function primero(e){if(e.target&&e.target.closest&&e.target.closest('#son'))return;quitar();if(!ya)toca()}
+function quitar(){EV.forEach(ev=>removeEventListener(ev,primero,true))}
+EV.forEach(ev=>addEventListener(ev,primero,true));
+return{toggle(){quitar();if(!au.paused)au.pause();else toca()}}})();
 </script>
 </body>
 </html>
