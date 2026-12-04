@@ -287,7 +287,8 @@ footer small{display:block;opacity:.6;margin-top:6px}
 .fq{animation:tit 2s ease-in-out infinite;opacity:.35}
 @keyframes tit{0%,100%{opacity:.2}50%{opacity:.95}}
 /* Sil flotante */
-.burbuja.silvita{display:flex;gap:10px;align-items:center;border:0;cursor:pointer;text-align:left;font-family:inherit;max-width:270px;padding:8px 14px 8px 8px}
+@keyframes llama{0%,86%,100%{transform:translateY(0)}90%{transform:translateY(-7px)}94%{transform:translateY(0)}97%{transform:translateY(-3px)}}
+.burbuja.silvita{animation:entra .6s ease,llama 5s 3s ease-in-out infinite;display:flex;gap:10px;align-items:center;border:0;cursor:pointer;text-align:left;font-family:inherit;max-width:270px;padding:8px 14px 8px 8px}
 .burbuja.silvita b{display:block;font-size:.92rem}
 .burbuja.silvita small{display:block;font-size:.74rem;color:var(--gris);font-weight:600}
 .sv-cara{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--oro)}
@@ -374,7 +375,7 @@ html.con-intro{overflow:hidden}
     <p>Salas, comedores y recámaras con diseño y calidad para reunir a tu familia en las fiestas.</p>
     <div class="ctas">
       <a href="#coleccion" class="btn btn-oro">Explora la colección</a>
-      <button class="btn btn-blanco" onclick="abrirChat()">💬 Pide tu cotización</button>
+      <button class="btn btn-blanco" onclick="abrirChat()">💬 Pregúntale a Sil</button>
     </div>
   </div>
   </div>
@@ -709,11 +710,11 @@ function wa(suc,msg){window.open(`https://wa.me/${CONFIG.whatsapp[suc]}?text=${e
 /* ===== Chat ===== */
 const msgs=document.getElementById('msgs'), chat=document.getElementById('chat');
 const lead={producto:'',ciudad:'',nombre:''}; let paso='inicio', iniciado=false;
-setTimeout(()=>{const b=document.getElementById('burbuja'); if(b) b.style.display='none'},9000);
+
 
 function abrirChat(){chat.classList.add('abierto'); document.getElementById('burbuja').style.display='none';
   if(!iniciado){iniciado=true; bot('¡Hola! 👋 Soy Sil, la asistente virtual de Quality Muebles. Te ayudo a encontrar tu mueble para esta Navidad.',()=>bot('¿Qué estás buscando?',null,['Salas','Comedores','Recámaras','Sillones','Promociones','Sucursales']))}}
-function cerrarChat(){chat.classList.remove('abierto')}
+function cerrarChat(){chat.classList.remove('abierto');const b=document.getElementById('burbuja');if(b)b.style.display=''}
 function pedir(p){abrirChat(); setTimeout(()=>elegir(p),iniciado?200:1800)}
 
 function poner(t,quien){const d=document.createElement('div'); d.className='m '+quien; d.textContent=t; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight}
