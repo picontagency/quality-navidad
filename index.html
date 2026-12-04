@@ -735,6 +735,21 @@ function elegir(o){
   lead.producto=o; paso='ciudad';
   bot(`¡Buena elección! Te mandamos fotos, medidas y precios de ${o.toLowerCase()} por WhatsApp. ¿Qué tienda te queda más cerca?`,null,['Celaya','León']);
 }
+
+/* Sil: conocimiento local (demo) */
+function saber(s){
+  const tiene=(...k)=>k.some(x=>s.includes(x));
+  if(tiene('fiera','panza','esmeralda','futbol','fútbol','club león','club leon','equipo','nou camp'))
+    return['¡La Fiera, por supuesto! 💚 El Club León, «La Fiera», también conocido como los Panzas Verdes o las Esmeraldas, es de los equipos con más historia del futbol mexicano. Juega de local en el Estadio León, el famoso Nou Camp, con sus colores verde y blanco. ⚽💚 Y para ver los partidos cómodo en casa, en Quality León tenemos salas y sillones. ¿Te muestro?',['Salas','Sillones','Sucursales']];
+  if(tiene('celaya')&&tiene('atractiv','conocer','visitar','turis','qué hay','que hay','hacer'))
+    return['Celaya tiene joyas como la Bola del Agua, el Templo del Carmen, obra de Francisco Eduardo Tresguerras, y su famosa cajeta. 😊 Y cuando vengas, en Quality Celaya te esperamos. ¿Te ayudo con algún mueble?',['Salas','Comedores','Sucursales']];
+  if(tiene('atractiv','conocer','visitar','turis','qué hay','que hay','qué hacer','que hacer','pasear'))
+    return['León tiene mucho que ver: el Templo Expiatorio del Sagrado Corazón de Jesús, el Arco de la Calzada, la Catedral Basílica de Nuestra Señora de la Luz, la Plaza Principal y la Zona Piel para calzado y artículos de piel. En noviembre está el Festival Internacional del Globo en el Parque Metropolitano, y en enero la Feria de León. 🎈 ¿Y tu casa ya está lista para recibir visitas? Te ayudo con eso.',['Salas','Comedores','Sucursales']];
+  if(tiene('horario','abren','cierran'))
+    return['El horario puede variar por tienda y en temporada navideña. Un asesor te lo confirma al momento. ¿Qué tienda te queda más cerca?',['Celaya','León']];
+  if(tiene('gracias'))return['¡Con mucho gusto! 😊 Aquí estoy si necesitas algo más para tu hogar.',null];
+  if(/^(hola|buen|qué tal|que tal|hey)/.test(s))return['¡Hola! 😊 Soy Sil. Pregúntame por salas, comedores, recámaras, promociones o nuestras tiendas en Celaya y León.',['Salas','Comedores','Promociones','Sucursales']];
+  return null}
 function enviar(ev){ev.preventDefault(); const i=document.getElementById('txt'), t=i.value.trim(); if(!t) return; i.value='';
   if(paso==='nombre'){poner(t,'yo'); lead.nombre=t; paso='fin';
     bot(`Gracias, ${t}. Te paso con un asesor de Quality ${lead.ciudad} por WhatsApp para darte precio y disponibilidad.`,()=>{
@@ -744,6 +759,7 @@ function enviar(ev){ev.preventDefault(); const i=document.getElementById('txt'),
     return}
   poner(t,'yo'); const s=t.toLowerCase();
   const map=[['sala','Salas'],['comedor','Comedores'],['recámara','Recámaras'],['recamara','Recámaras'],['cama','Recámaras'],['sillón','Sillones'],['sillon','Sillones'],['promo','Promociones'],['descuento','Promociones'],['dónde','Sucursales'],['donde','Sucursales'],['dirección','Sucursales'],['ubic','Sucursales']];
+  const sab=saber(s); if(sab){bot(sab[0],null,sab[1]); return}
   const hit=map.find(([k])=>s.includes(k));
   if(hit){msgs.lastChild.remove(); elegir(hit[1]); return}
   if(paso==='ciudad'){bot('¿En cuál tienda te atendemos?',null,['Celaya','León']); return}
