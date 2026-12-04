@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Muebles · Celaya y León · Navidad</title>
+<meta name="description" content="Quality Muebles en Celaya y León: salas, comedores, recámaras y sillones. Esta Navidad, regala hogar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#14352b; --verde2:#1f4d3e; --oro:#c9a45c; --oro2:#e6c98d;
+  --crema:#f7f2ea; --arena:#efe6d8; --tinta:#1d1d1b; --gris:#6b665e; --rojo:#9e2a2b;
+  --rad:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:var(--crema);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Quicksand','Nunito',sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* Barra de promoción con cuenta regresiva */
+.promo{background:var(--rojo);color:#fff;font-weight:700;font-size:.9rem;display:flex;gap:14px;align-items:center;justify-content:center;padding:8px 12px;flex-wrap:wrap;text-align:center}
+.count{display:flex;gap:6px}
+.count span{background:#fff;color:var(--rojo);border-radius:8px;padding:3px 8px;min-width:44px;font-size:.85rem;line-height:1.1}
+.count small{display:block;font-size:.55rem;font-weight:800;letter-spacing:.05em}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:40;background:rgba(247,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:var(--verde);color:var(--oro2);display:grid;place-items:center;font-weight:700;font-size:1.4rem;box-shadow:0 0 0 3px var(--oro)}
+.logo b{display:block;font-size:1.25rem;letter-spacing:.02em;color:var(--verde)}
+.logo i{font-style:normal;font-size:.72rem;color:var(--gris);letter-spacing:.18em;text-transform:uppercase}
+.menu{display:flex;gap:26px;font-weight:700;font-size:.95rem}
+.menu a{position:relative;color:var(--verde)}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--oro);transition:width .3s}
+.menu a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:800 .95rem 'Nunito',sans-serif;border-radius:999px;padding:12px 22px;transition:transform .2s, box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn-oro{background:var(--oro);color:var(--verde)}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-blanco{background:#fff;color:var(--verde)}
+.hamb{display:none;background:none;border:0;font-size:1.6rem;color:var(--verde);cursor:pointer}
+
+/* Portada */
+.hero{position:relative;height:min(88vh,760px);min-height:520px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+.escena{position:absolute;inset:0;z-index:0}
+.escena svg{display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 55% at 50% 38%,rgba(10,30,24,.72),rgba(10,30,24,0) 75%)}
+.hero{place-items:start center;padding-top:clamp(22px,4vh,48px)}
+.luz{animation:brilla 1.6s ease-in-out infinite}.l1{animation-delay:.5s}.l2{animation-delay:1s}
+@keyframes brilla{50%{opacity:.25}}
+.brillo{animation:brilla 3s ease-in-out infinite}
+.estrella{animation:brilla 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.flama{animation:flama .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes flama{to{transform:scaleY(1.2) scaleX(.85)}}
+.mueble{opacity:0;transition:opacity 1.4s ease,transform 1.4s ease;transform:translateY(14px);transform-box:fill-box}
+.mueble.on{opacity:1;transform:none}
+.etiq{transition:opacity .6s}.etiq.fuera{opacity:0}
+.hero-txt{position:relative;z-index:3;padding:0 20px;max-width:820px}
+.tag{display:inline-block;background:rgba(201,164,92,.95);color:var(--verde);font-weight:800;border-radius:999px;padding:6px 16px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.simbolo{width:50px;height:50px;margin:0 auto 10px;border-radius:50%;background:var(--verde);color:var(--oro2);display:grid;place-items:center;font:700 1.55rem Quicksand,Nunito,sans-serif;box-shadow:0 0 0 3px var(--oro),0 10px 30px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;font-weight:700;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero h1 span{color:var(--oro2)}
+.hero p{font-size:clamp(1rem,2.2vw,1.2rem);margin:14px auto 22px;max-width:560px;opacity:.95}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+canvas#nieve{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* Secciones */
+section{padding:84px 20px}
+.wrap{max-width:1200px;margin:auto}
+.kicker{color:var(--oro);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;text-align:center}
+.titulo{font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;color:var(--verde);margin:8px 0 12px}
+.sub{text-align:center;color:var(--gris);max-width:620px;margin:0 auto 46px;font-size:1.05rem}
+
+/* Beneficios */
+.benef{background:var(--verde);color:#fff;padding:26px 20px}
+.benef .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.b{display:flex;gap:12px;align-items:center;font-weight:700}
+.b .ic{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(230,201,141,.15);display:grid;place-items:center;font-size:1.3rem}
+.b small{display:block;font-weight:400;opacity:.8;font-size:.82rem}
+
+
+/* Sala de exhibición inmersiva */
+.expo{background:radial-gradient(ellipse 70% 60% at 50% 55%,#1f4d3e,#0f2b22 70%);color:#f7f2ea;padding:80px 20px 70px;position:relative;overflow:hidden}
+.expo>*{position:relative;z-index:1}
+.expo>canvas.nieve2{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.expo .kicker{color:var(--oro2)}
+.expo .titulo{color:#fff}
+.expo .sub{color:rgba(247,242,234,.75);margin-bottom:26px}
+.piezas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.piezas button{background:transparent;border:1.5px solid rgba(230,201,141,.35);color:#f7f2ea;border-radius:999px;padding:9px 18px;font:700 .92rem 'Nunito',sans-serif;cursor:pointer;transition:all .3s;min-height:44px}
+.piezas button.on,.piezas button:hover{background:var(--oro);color:var(--verde);border-color:var(--oro)}
+.escenario{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:28px;align-items:center;max-width:1200px;margin:auto}
+.dato{border-top:1px solid rgba(230,201,141,.3);padding:14px 0}
+.dato small{display:block;color:var(--oro2);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.dato span{font-size:1.02rem}
+.giro{position:relative;height:440px;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.giro:active{cursor:grabbing}
+.plataforma{position:absolute;left:8%;right:8%;bottom:34px;height:70px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(230,201,141,.28),rgba(230,201,141,0) 70%);border:1px solid rgba(230,201,141,.18)}
+.giro img{position:absolute;left:50%;bottom:70px;max-width:80%;max-height:300px;transform-origin:50% 90%;transition:opacity .7s ease;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45));-webkit-user-drag:none}
+.giro img.sal{opacity:0}
+.mano{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:.85rem;color:rgba(247,242,234,.7);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.mano input{width:160px;accent-color:var(--oro)}
+.cotas{transition:opacity .4s;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.giro.arriba .cotas{display:none}
+.colores{display:flex;gap:10px;margin-top:6px}
+.colores button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .2s}
+.colores button.on{border-color:var(--oro2);transform:scale(1.15);box-shadow:0 0 0 3px rgba(230,201,141,.25)}
+.nombre-pieza{font:700 clamp(1.6rem,3vw,2.2rem) Quicksand,Nunito,sans-serif;color:#fff;margin-bottom:6px}
+.color-txt{color:var(--oro2);font-weight:700;margin-bottom:14px}
+.muestra{font-size:.78rem;color:rgba(247,242,234,.55);text-align:center;margin-top:18px}
+.expo .btn-oro{margin-top:18px}
+@media (max-width:900px){.escenario{grid-template-columns:1fr}.giro{height:340px}.giro img{max-height:220px;max-width:72%}}
+
+
+.vistas{display:flex;gap:6px;justify-content:center;margin:0 auto 8px;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;width:max-content}
+.vistas button{background:transparent;border:0;color:#f7f2ea;font:700 .88rem 'Nunito',sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.vistas button.on{background:var(--oro);color:var(--verde)}
+.planta{position:absolute;inset:0 0 40px;display:none;align-items:center;justify-content:center}
+.giro.arriba .planta{display:flex}.giro.arriba img,.giro.arriba .plataforma{opacity:0!important;pointer-events:none}
+.planta svg{width:100%;height:100%}
+.cabe{margin-top:14px;padding:14px;border:1px solid rgba(230,201,141,.3);border-radius:14px}
+.cabe small{display:block;color:var(--oro2);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.cabe .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cabe input{width:78px;padding:8px 10px;border-radius:10px;border:1px solid rgba(230,201,141,.4);background:rgba(0,0,0,.2);color:#fff;font:700 16px 'Nunito',sans-serif}
+.cabe output{display:block;margin-top:8px;font-weight:700}
+
+.cat .ilus img{width:100%;height:100%;object-fit:cover;display:block}
+.split .foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.prod .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}.prod:hover .im img{transform:scale(1.05)}
+.ayuda{background:var(--arena)}
+.ayuda-in{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ayuda-in>div:last-child{max-width:520px}
+.ayuda-av svg{border-radius:50%;box-shadow:0 0 0 6px var(--oro2),0 20px 40px rgba(0,0,0,.15)}
+.ayuda-ops button{font-size:.95rem;padding:10px 16px}
+/* Categorías */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;border-radius:var(--rad);overflow:hidden;aspect-ratio:1/1;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.cat .ilus{position:absolute;inset:0;left:0;right:0;bottom:0;transition:transform .8s}
+.cat .ilus svg{display:block}
+.cat:hover .ilus{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,30,24,.85))}
+.cat>div:not(.ilus){position:absolute;left:18px;right:18px;bottom:18px;z-index:2;color:#fff}
+.cat h3{font-size:1.45rem}
+.cat span{font-size:.9rem;opacity:.9;display:inline-flex;gap:6px;align-items:center;margin-top:4px}
+.cat span::after{content:"→";transition:transform .3s}
+.cat:hover span::after{transform:translateX(6px)}
+
+/* Regalo navideño */
+.regalo{background:var(--arena)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.split .foto{border-radius:28px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.split .foto svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.sello{position:absolute;top:18px;right:18px;background:var(--rojo);color:#fff;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1;font-size:.95rem;animation:gira 12s linear infinite;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@keyframes gira{50%{transform:rotate(8deg) scale(1.05)}}
+.split h2{text-align:left}
+.split .kicker{text-align:left}
+.lista{list-style:none;margin:22px 0 30px;display:grid;gap:14px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:1.02rem}
+.lista li::before{content:"✦";color:var(--oro);font-size:1.1rem;line-height:1.4}
+
+/* Vitrina */
+.vitrina{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod{background:#fff;border-radius:var(--rad);overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.07);transition:transform .3s, box-shadow .3s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.prod .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.prod .im svg{display:block;transition:transform .6s}.prod:hover .im svg{transform:scale(1.05)}
+.prod .chip{position:absolute;top:12px;left:12px;background:var(--verde);color:var(--oro2);font-weight:800;font-size:.75rem;border-radius:999px;padding:5px 12px}
+.prod .cuerpo{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{color:var(--verde);font-size:1.2rem}
+.prod p{color:var(--gris);font-size:.95rem;flex:1}
+.prod .btn{align-self:flex-start;padding:10px 18px;font-size:.88rem}
+
+/* Sucursales */
+.sucs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.suc{background:#fff;border-radius:24px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.07);border-top:6px solid var(--oro)}
+.suc h3{color:var(--verde);font-size:1.6rem;margin-bottom:10px}
+.suc p{color:var(--gris);margin-bottom:6px}
+.suc .acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* Testimonio / confianza */
+.confianza{background:var(--verde);color:#fff;text-align:center}
+.confianza .titulo{color:#fff}
+.confianza .sub{color:rgba(255,255,255,.8)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left}
+.calidad{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.calidad span{border:1px solid rgba(230,201,141,.45);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--oro2)}
+.pagos{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pagos span{background:#fff;color:var(--verde);border-radius:10px;padding:8px 14px;font-weight:800;font-size:.85rem}
+.nota-pago{font-size:.8rem;opacity:.7;margin-top:10px}
+.paso{background:rgba(255,255,255,.06);border:1px solid rgba(230,201,141,.25);border-radius:20px;padding:26px}
+.paso b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--oro);color:var(--verde);font-size:1.2rem;margin-bottom:12px}
+.paso h3{margin-bottom:6px}
+.paso p{opacity:.85}
+
+footer{background:#0d241d;color:rgba(255,255,255,.75);padding:40px 20px 90px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .creado{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700}
+footer .creado em{font-style:normal;color:var(--oro2);letter-spacing:.04em}
+footer small{display:block;opacity:.6;margin-top:6px}
+
+/* Animación al hacer scroll */
+.rev{opacity:0;transform:translateY(34px);transition:opacity .9s ease, transform .9s ease}
+.rev.ver{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* Chat */
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.fab-btn{width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:1.6rem;transition:transform .2s}
+.fab-btn:hover{transform:scale(1.08)}
+.fab-chat{background:var(--verde);color:var(--oro2);position:relative}
+.fab-chat::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--oro);animation:pulso 2s infinite}
+@keyframes pulso{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.fab-wa{background:#25d366;color:#fff}
+.burbuja{background:#fff;color:var(--verde);font-weight:700;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:.9rem;max-width:230px;animation:entra .6s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.chat{position:fixed;right:20px;bottom:96px;z-index:70;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 130px));background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:all .3s}
+.chat.abierto{transform:none;opacity:1;pointer-events:auto}
+.chat-top{background:var(--verde);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat-top .av{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--oro2)}
+.chat-top b{display:block}
+.chat-top small{opacity:.8;font-size:.78rem}
+.chat-top small::before{content:"●";color:#5be08a;margin-right:4px}
+.chat-top button{margin-left:auto;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--crema)}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.93rem;line-height:1.4;animation:entra .35s ease}
+.m.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.m.yo{background:var(--verde);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{background:#fff;border:1.5px solid var(--verde);color:var(--verde);border-radius:999px;padding:7px 12px;font:700 .85rem 'Nunito',sans-serif;cursor:pointer;transition:all .2s}
+.ops button:hover{background:var(--verde);color:#fff}
+.escribe{display:flex;gap:4px;padding:12px 14px;background:#fff;border-radius:16px;align-self:flex-start}
+.escribe i{width:7px;height:7px;border-radius:50%;background:var(--gris);animation:pt 1s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+@keyframes pt{50%{transform:translateY(-5px);opacity:.4}}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid #eee}
+.chat-in input{flex:1;border:1.5px solid #ddd;border-radius:999px;padding:10px 14px;font:600 .92rem 'Nunito',sans-serif;outline:none}
+.chat-in input:focus{border-color:var(--oro)}
+.chat-in button{background:var(--oro);color:var(--verde);border:0;border-radius:50%;width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+
+/* Celular */
+@media (max-width:900px){
+  .pasos{grid-template-columns:1fr 1fr}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--crema);flex-direction:column;padding:18px 20px;gap:16px;border-bottom:1px solid #e5dccd}
+  .menu.abierto{display:flex}
+  .hamb{display:block}
+  .nav .btn-verde{display:none}
+  .benef .wrap{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:1fr 1fr}
+  .split,.sucs{grid-template-columns:1fr}
+  .vitrina,.pasos{grid-template-columns:1fr}
+  section{padding:64px 18px}
+}
+@media (max-width:700px){.hero{background:#173f33;min-height:600px}.escena{top:auto;height:auto}.escena svg{height:auto}}
+@media (max-width:480px){
+  .benef .wrap{grid-template-columns:1fr}
+  .cat h3{font-size:1.15rem}
+  .sello{width:88px;height:88px;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* Demo y propuesta para Cristian */
+.demo-tag{position:fixed;left:14px;bottom:14px;z-index:60;background:var(--tinta);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.demo-tag b{color:var(--oro2)}
+.prop{background:var(--verde);color:#fff;padding:90px 0}
+.prop .kicker{color:var(--oro2)}
+.prop .titulo{color:#fff}
+.prop .sub{color:rgba(255,255,255,.78)}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.prop-c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--rad);padding:24px}
+.prop-c .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--oro);color:var(--verde);font-weight:800;margin-bottom:12px}
+.prop-c h3{font-size:1.12rem;margin-bottom:8px;color:#fff}
+.prop-c p,.prop-c li{font-size:.93rem;color:rgba(255,255,255,.82);line-height:1.5}
+.prop-c ul{padding-left:18px;margin-top:6px}
+.prop-nec{margin-top:34px;background:var(--crema);color:var(--tinta);border-radius:var(--rad);padding:28px}
+.prop-nec h3{margin-bottom:10px}
+.prop-nec ul{columns:2;column-gap:28px;padding-left:18px}
+.prop-nec li{margin-bottom:7px;break-inside:avoid;font-size:.95rem}
+@media(max-width:700px){.prop-nec ul{columns:1}.demo-tag{font-size:.62rem}}
+
+/* Foquitos del árbol */
+.arbol{filter:brightness(1.06) saturate(1.08)}
+.fq{animation:tit 2s ease-in-out infinite;opacity:.35}
+@keyframes tit{0%,100%{opacity:.2}50%{opacity:.95}}
+/* Sil flotante */
+.burbuja.silvita{display:flex;gap:10px;align-items:center;border:0;cursor:pointer;text-align:left;font-family:inherit;max-width:270px;padding:8px 14px 8px 8px}
+.burbuja.silvita b{display:block;font-size:.92rem}
+.burbuja.silvita small{display:block;font-size:.74rem;color:var(--gris);font-weight:600}
+.sv-cara{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--oro)}
+/* Botón de música */
+.son{position:fixed;left:14px;bottom:50px;z-index:60;border:0;cursor:pointer;background:var(--verde);color:#fff;font:800 .72rem 'Nunito',sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.son.on{background:var(--rojo)}
+/* Bienvenida estilo HES: fotos en degradado cálido */
+#intro{position:fixed;inset:0;z-index:300;background:#f6ecdd;overflow:hidden;transition:opacity .7s ease;cursor:pointer}
+#intro.fuera{opacity:0;pointer-events:none}
+#intro .sl{position:absolute;inset:0;filter:saturate(.88) brightness(1.06) contrast(.92);background-position:var(--p) 50%;background-size:cover;background-repeat:no-repeat;opacity:0}
+#intro .sl.acerca{transform:scale(1);animation:slA 1.1s ease-out forwards}
+#intro .sl.aleja{transform:scale(1.09);animation:slB 1.1s ease-out forwards}
+@keyframes slA{0%{opacity:0;transform:scale(1)}35%{opacity:1}100%{opacity:1;transform:scale(1.07)}}
+@keyframes slB{0%{opacity:0;transform:scale(1.09)}35%{opacity:1}100%{opacity:1;transform:scale(1.01)}}
+#intro .velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(248,239,226,.3),rgba(248,239,226,.3)),linear-gradient(180deg,rgba(255,240,215,.5) 0%,rgba(255,246,232,.12) 35%,rgba(255,246,232,.12) 58%,rgba(222,175,100,.5) 100%),radial-gradient(ellipse at 50% 42%,rgba(255,250,240,0) 35%,rgba(255,244,226,.45) 100%)}
+#intro .ilogo{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:rgba(247,242,234,.9);padding:12px 24px 12px 14px;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.18);white-space:nowrap;opacity:0;animation:ilogo .8s .4s ease-out forwards}
+@keyframes ilogo{to{opacity:1}}
+#intro .ilogo b{display:block;font-family:'Quicksand','Nunito',sans-serif;font-size:1.25rem;color:var(--verde)}
+#intro .ilogo i{display:block;font-style:normal;font-weight:700;font-size:.85rem;color:var(--gris)}
+#saltar{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.85);color:var(--verde);border:0;border-radius:999px;padding:10px 18px;font:800 14px 'Nunito',sans-serif;cursor:pointer}
+
+@media(max-width:700px){#intro .sl.doble::before,#intro .sl.doble::after{content:"";position:absolute;inset:0;background:inherit}
+#intro .sl.doble::before{inset:-40px;background-size:cover;filter:blur(24px) brightness(1.05)}
+#intro .sl.doble::after{background-size:178% auto;background-position:64% 50%;-webkit-mask:linear-gradient(transparent 25%,#000 33%,#000 67%,transparent 75%);mask:linear-gradient(transparent 25%,#000 33%,#000 67%,transparent 75%)}}
+html.con-intro{overflow:hidden}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="sl acerca" style="--p:30%;background-image:url(001_a8048ace08.webp);animation-delay:0.00s"></div><div class="sl aleja" style="--p:36%;background-image:url(002_766e730b5b.webp);animation-delay:0.55s"></div><div class="sl acerca" style="--p:70%;background-image:url(003_45038a6493.webp);animation-delay:1.10s"></div><div class="sl aleja" style="--p:54%;background-image:url(004_022e14e6bc.webp);animation-delay:1.65s"></div><div class="sl doble acerca" style="--p:50%;background-image:url(005_a6c86b46aa.webp);animation-delay:2.20s"></div><div class="velo"></div><div class="ilogo"><span class="logo-mark">Q</span><span><b>Quality Muebles</b><i>Esta Navidad, regala hogar</i></span></div><button id="saltar" type="button">Saltar</button></div>
+
+<button class="son" id="son" aria-label="Música navideña" onclick="CAROL.toggle()">🔔 <span id="son-t">Música</span></button>
+<div class="demo-tag">DEMO · <b>Propuesta PiconT</b></div>
+<div class="promo">
+  <span>🎄 Temporada navideña en Quality: pregunta por las promociones de tu tienda</span>
+  <div class="count" id="count" aria-label="Cuenta regresiva para Nochebuena"></div>
+</div>
+
+<header>
+  <nav class="nav">
+    <a href="#inicio" class="logo" aria-label="Quality Muebles">
+      <!-- LOGO PROVISIONAL: reemplazar por el logo original de Quality Muebles -->
+      <span class="logo-mark">Q</span>
+      <span><b>Quality Muebles</b><i>Celaya · León</i></span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="#coleccion">Colección</a>
+      <a href="#categorias">Muebles</a>
+      <a href="#navidad">Navidad</a>
+      <a href="#vitrina">Destacados</a>
+      <a href="#sucursales">Sucursales</a>
+    </div>
+    <button class="btn btn-verde" onclick="abrirChat()">💬 Habla con Sil</button>
+    <button class="hamb" aria-label="Menú" onclick="document.getElementById('menu').classList.toggle('abierto')">☰</button>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="escena" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+<defs>
+<linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f33"/><stop offset="1" stop-color="#0f2b22"/></linearGradient>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="1" stop-color="#23415e"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3e2a1d"/></linearGradient>
+</defs>
+<rect width="1200" height="700" fill="url(#pared)"/>
+<g opacity=".08" stroke="#e6c98d"><line x1="0" y1="0" x2="0" y2="560"/><line x1="60" y1="0" x2="60" y2="560"/><line x1="120" y1="0" x2="120" y2="560"/><line x1="180" y1="0" x2="180" y2="560"/><line x1="240" y1="0" x2="240" y2="560"/><line x1="300" y1="0" x2="300" y2="560"/><line x1="360" y1="0" x2="360" y2="560"/><line x1="420" y1="0" x2="420" y2="560"/><line x1="480" y1="0" x2="480" y2="560"/><line x1="540" y1="0" x2="540" y2="560"/><line x1="600" y1="0" x2="600" y2="560"/><line x1="660" y1="0" x2="660" y2="560"/><line x1="720" y1="0" x2="720" y2="560"/><line x1="780" y1="0" x2="780" y2="560"/><line x1="840" y1="0" x2="840" y2="560"/><line x1="900" y1="0" x2="900" y2="560"/><line x1="960" y1="0" x2="960" y2="560"/><line x1="1020" y1="0" x2="1020" y2="560"/><line x1="1080" y1="0" x2="1080" y2="560"/><line x1="1140" y1="0" x2="1140" y2="560"/></g>
+
+<rect y="560" width="1200" height="140" fill="url(#piso)"/>
+<ellipse cx="600" cy="640" rx="420" ry="40" fill="#c9a45c" opacity=".22"/>
+<g transform="translate(80,330)"><ellipse cx="0" cy="0" rx="120" ry="120" fill="url(#halo)"/><path d="M-38-20 L38-20 L24-70 L-24-70Z" fill="#efe6d8"/><rect x="-3" y="-20" width="6" height="250" fill="#2b2b2b"/><ellipse cx="0" cy="232" rx="34" ry="8" fill="#2b2b2b"/></g>
+<ellipse cx="600" cy="652" rx="270" ry="20" fill="#000" opacity=".35"/>
+<ellipse cx="600" cy="520" rx="330" ry="190" fill="url(#halo)" opacity=".55"/>
+<image class="mueble on" href="006_bdecafa1bd.webp" x="357" y="427" width="485" height="225"/><image class="mueble" href="007_3ee52e54aa.webp" x="357" y="427" width="485" height="225"/><image class="mueble" href="008_2ff7a11df1.webp" x="433" y="427" width="335" height="225"/><image class="mueble" href="009_67a553cbf8.webp" x="499" y="427" width="202" height="225"/><image class="mueble" href="010_a5eced3efb.webp" x="541" y="427" width="117" height="225"/><g id="etiqueta" class="etiq"><rect x="440" y="662" width="320" height="32" rx="16" fill="#14352b" stroke="#c9a45c" stroke-width="1.5"/><text id="etq-t" x="600" y="683" text-anchor="middle" font-family="Quicksand,Nunito,sans-serif" font-size="16" font-weight="700" fill="#f7f2ea">Sala Gala · <tspan fill="#e6c98d">Blanco hueso</tspan></text></g>
+<ellipse cx="990" cy="400" rx="250" ry="300" fill="url(#halo)" class="brillo"/><ellipse cx="990" cy="670" rx="170" ry="18" fill="#000" opacity=".35"/><image href="011_a003000a59.webp" x="844.9" y="23.2" width="290.2" height="644.8" class="arbol"/><g class="foquitos" aria-hidden="true"><defs><radialGradient id="fqa"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#6cc0ff"/><stop offset="1" stop-color="#3a8dff" stop-opacity="0"/></radialGradient><radialGradient id="fqr"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff6060"/><stop offset="1" stop-color="#ff2a2a" stop-opacity="0"/></radialGradient><radialGradient id="fqo"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffc23a" stop-opacity="0"/></radialGradient></defs><circle cx="999.7" cy="527.6" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-0.57s;animation-duration:2.05s"/><circle cx="915.8" cy="549.8" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-0.89s;animation-duration:2.12s"/><circle cx="956.7" cy="509.7" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-1.50s;animation-duration:1.48s"/><circle cx="973.9" cy="201.6" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-0.03s;animation-duration:2.40s"/><circle cx="983.2" cy="389.3" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-0.62s;animation-duration:1.68s"/><circle cx="1006.9" cy="478.8" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-2.39s;animation-duration:1.96s"/><circle cx="1029.7" cy="276.8" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-2.01s;animation-duration:1.97s"/><circle cx="963.9" cy="265.3" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-1.53s;animation-duration:1.58s"/><circle cx="915.1" cy="466.7" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-1.52s;animation-duration:2.44s"/><circle cx="1056.2" cy="390.7" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.26s;animation-duration:2.29s"/><circle cx="1075.6" cy="409.4" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-1.61s;animation-duration:1.48s"/><circle cx="1032.7" cy="373.6" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-1.82s;animation-duration:2.11s"/><circle cx="1006.9" cy="456.0" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-0.72s;animation-duration:1.44s"/><circle cx="962.4" cy="471.0" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-2.08s;animation-duration:1.97s"/><circle cx="1020.5" cy="498.2" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-1.73s;animation-duration:2.45s"/><circle cx="1047.7" cy="526.1" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.71s;animation-duration:2.51s"/><circle cx="1010.4" cy="409.4" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-0.95s;animation-duration:2.36s"/><circle cx="951.0" cy="338.4" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-1.07s;animation-duration:2.52s"/><circle cx="1003.2" cy="299.0" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-2.11s;animation-duration:1.52s"/><circle cx="935.9" cy="522.6" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-0.33s;animation-duration:1.66s"/><circle cx="972.4" cy="172.2" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-2.32s;animation-duration:1.92s"/><circle cx="1072.8" cy="483.9" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.50s;animation-duration:1.76s"/><circle cx="1006.9" cy="365.7" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-1.22s;animation-duration:1.86s"/><circle cx="997.5" cy="127.1" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-0.84s;animation-duration:2.10s"/><circle cx="976.8" cy="246.0" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.40s;animation-duration:2.49s"/><circle cx="1041.3" cy="551.9" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-1.64s;animation-duration:2.51s"/><circle cx="1012.6" cy="328.4" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-2.06s;animation-duration:2.59s"/><circle cx="1077.8" cy="560.6" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.61s;animation-duration:1.60s"/><circle cx="963.9" cy="420.8" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-2.07s;animation-duration:2.56s"/><circle cx="913.7" cy="491.0" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-2.17s;animation-duration:2.08s"/><circle cx="978.1" cy="317.6" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-1.71s;animation-duration:1.65s"/><circle cx="981.1" cy="482.5" r="7" fill="url(#fqr)" class="fq" style="animation-delay:-2.00s;animation-duration:2.09s"/><circle cx="942.4" cy="556.9" r="7" fill="url(#fqo)" class="fq" style="animation-delay:-0.68s;animation-duration:1.48s"/><circle cx="962.4" cy="534.1" r="7" fill="url(#fqa)" class="fq" style="animation-delay:-2.05s;animation-duration:2.59s"/></g>
+
+
+</svg></div>
+  <canvas id="nieve"></canvas>
+  <div class="hero-txt">
+    <div class="simbolo" aria-hidden="true">Q</div>
+    <span class="tag">Navidad 2026</span>
+    <h1>Esta Navidad,<br><span>regala hogar</span></h1>
+    <p>Salas, comedores y recámaras con diseño y calidad para reunir a tu familia en las fiestas.</p>
+    <div class="ctas">
+      <a href="#coleccion" class="btn btn-oro">Explora la colección</a>
+      <button class="btn btn-blanco" onclick="abrirChat()">💬 Pide tu cotización</button>
+    </div>
+  </div>
+  </div>
+
+<div class="benef">
+  <div class="wrap">
+    <a href="#coleccion" class="b rev"><span class="ic">🛋️</span><div>Piezas para toda la casa<small style="color:var(--oro2);font-weight:800;opacity:1">Explora la colección →</small></div></a>
+    <div class="b rev d1"><span class="ic">🚚</span><div>Entrega a domicilio<small>Pregunta por tu zona</small></div></div>
+    <div class="b rev d2"><span class="ic">💳</span><div>Formas de pago<small>Consulta meses sin intereses</small></div></div>
+    <div class="b rev d3"><span class="ic">📍</span><div>Celaya y León<small>Visítanos en tienda</small></div></div>
+  </div>
+</div>
+
+
+<section class="expo" id="coleccion">
+  <canvas class="nieve2" aria-hidden="true"></canvas>
+  <p class="kicker rev">Colección Quality</p>
+  <h2 class="titulo rev">Conoce cada pieza de cerca</h2>
+  <p class="sub rev">Elige una pieza, mira sus medidas de frente y desde arriba, y comprueba si cabe en tu espacio. Cuando te enamores, apártala con Sil.</p>
+  <div class="piezas" id="piezas"></div>
+  <div class="escenario">
+    <div class="rev">
+      <div class="nombre-pieza" id="p-nombre"></div>
+      <div class="color-txt" id="p-color"></div>
+      <div class="colores" id="p-colores"></div>
+      <div class="dato"><small>Medidas</small><span id="p-medidas"></span></div>
+      <div class="dato"><small>Materiales</small><span id="p-mat"></span></div>
+    </div>
+    <div><div class="vistas" role="tablist"><button class="on" id="v-frente" type="button">Vista de frente</button><button id="v-arriba" type="button">Vista desde arriba</button></div>
+    <div class="giro" id="giro" aria-label="Arrastra para girar la pieza">
+      <div class="planta" id="planta"></div>
+      <div class="plataforma"></div>
+      <div class="mano" id="mano"><span>Giro de 360° en preparación</span><input type="range" id="p-ang" min="-40" max="40" value="0" aria-label="Girar pieza" hidden></div>
+      <svg class="cotas" id="cotas" aria-hidden="true"></svg>
+    </div></div>
+    <div class="rev d1">
+      <div class="dato"><small>Ideal para</small><span id="p-ideal"></span></div>
+      <div class="dato"><small>Entrega</small><span>A domicilio en Celaya, León y alrededores (pregunta por tu zona)</span></div>
+      <div class="dato"><small>Garantía y pagos</small><span>Pregúntale a Sil por la garantía y los meses sin intereses vigentes</span></div>
+      <div class="cabe"><small>¿Cabe en tu espacio?</small><div class="fila"><label>Ancho <input id="e-an" type="number" inputmode="numeric" min="30" placeholder="cm"></label><label>Fondo <input id="e-fo" type="number" inputmode="numeric" min="30" placeholder="cm"></label></div><output id="e-res">Mide tu espacio y escríbelo en centímetros.</output></div>
+      <button class="btn btn-oro" id="p-apartar">Apartar esta pieza</button>
+    </div>
+  </div>
+  <p class="muestra">Medidas y materiales de ejemplo: se cambian por la ficha real de cada mueble de Quality.</p>
+</section>
+
+
+<section id="categorias">
+  <div class="wrap">
+    <p class="kicker rev">Nuestros muebles</p>
+    <h2 class="titulo rev">Encuentra el mueble para cada espacio</h2>
+    <p class="sub rev">Elige una categoría y te mandamos opciones, medidas y precios por WhatsApp.</p>
+    <div class="cats">
+      <div class="cat rev" onclick="pedir('Salas')"><div class="ilus"><img loading="lazy" src="012_d12290874d.webp" alt="Sala moderna con árbol de Navidad"></div><div><h3>Salas</h3><span>Cotizar</span></div></div>
+      <div class="cat rev d1" onclick="pedir('Comedores')"><div class="ilus"><img loading="lazy" src="013_8148abe058.webp" alt="Comedor de madera con centro de mesa navideño"></div><div><h3>Comedores</h3><span>Cotizar</span></div></div>
+      <div class="cat rev d2" onclick="pedir('Recámaras')"><div class="ilus"><img loading="lazy" src="014_bf89b9a495.webp" alt="Recámara acogedora con guirnalda navideña"></div><div><h3>Recámaras</h3><span>Cotizar</span></div></div>
+      <div class="cat rev d3" onclick="pedir('Sillones')"><div class="ilus"><img loading="lazy" src="015_2fedefc1b0.webp" alt="Sillón con manta tejida junto a la ventana"></div><div><h3>Sillones</h3><span>Cotizar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="regalo" id="navidad">
+  <div class="wrap split">
+    <div class="foto rev">
+      <img loading="lazy" src="016_dcbf3bbeba.webp" alt="Mesa de comedor servida para la cena de Nochebuena">
+      <div class="sello">Listo<br>para<br>Navidad</div>
+    </div>
+    <div class="rev d1">
+      <p class="kicker">Temporada navideña</p>
+      <h2 class="titulo">Que la cena de Nochebuena<br>sea en tu nuevo comedor</h2>
+      <ul class="lista">
+        <li>Aparta hoy tu mueble y recíbelo antes de las fiestas (sujeto a disponibilidad y zona).</li>
+        <li>Te asesoramos con medidas y colores para que combine con tu casa.</li>
+        <li>Pregunta en tienda por las promociones y formas de pago de temporada.</li>
+      </ul>
+      <button class="btn btn-verde" onclick="pedir('Promociones de Navidad')">🎁 Quiero las promociones</button>
+    </div>
+  </div>
+</section>
+
+<section id="vitrina">
+  <div class="wrap">
+    <p class="kicker rev">Destacados de temporada</p>
+    <h2 class="titulo rev">Ideas para estrenar en Navidad</h2>
+    <p class="sub rev">Fotos de ambientación de referencia. Pide fotos reales, medidas y precio de cada modelo en el chat.</p>
+    <div class="vitrina">
+      <div class="prod rev"><div class="im"><img loading="lazy" src="017_7a88e5a202.webp" alt="Sala en tela gris con cojín navideño"><span class="chip">Sala</span></div><div class="cuerpo"><h3>Sala en tela suave</h3><p>Tonos neutros que combinan con todo. Ideal para recibir a la familia.</p><button class="btn btn-oro" onclick="pedir('Sala en tela suave')">Pedir precio</button></div></div>
+      <div class="prod rev d1"><div class="im"><img loading="lazy" src="013_8148abe058.webp" alt="Comedor de madera para seis"><span class="chip">Comedor</span></div><div class="cuerpo"><h3>Comedor de madera</h3><p>Para las cenas de fin de año y todo el año. Varias medidas disponibles.</p><button class="btn btn-oro" onclick="pedir('Comedor de madera')">Pedir precio</button></div></div>
+      <div class="prod rev d2"><div class="im"><img loading="lazy" src="018_81232a035f.webp" alt="Recámara completa de madera"><span class="chip">Recámara</span></div><div class="cuerpo"><h3>Recámara completa</h3><p>Cabecera, buró y estilo moderno para descansar mejor.</p><button class="btn btn-oro" onclick="pedir('Recámara completa')">Pedir precio</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="confianza">
+  <div class="wrap">
+    <p class="kicker rev">Así de fácil</p>
+    <h2 class="titulo rev">Tu mueble en casa en 4 pasos</h2>
+    <p class="sub rev">Te atendemos por chat o WhatsApp, y en tienda si prefieres verlo en persona.</p>
+    <div class="pasos">
+      <div class="paso rev"><b>1</b><h3>Elige</h3><p>Dinos qué buscas: sala, comedor, recámara o sillón.</p></div>
+      <div class="paso rev d1"><b>2</b><h3>Cotiza</h3><p>Sil te manda fotos, medidas, precio y formas de pago.</p></div>
+      <div class="paso rev d2"><b>3</b><h3>Compra y paga</h3><p>En tienda o en línea: tarjeta, meses sin intereses, transferencia o efectivo en OXXO.</p></div>
+      <div class="paso rev d3"><b>4</b><h3>Recibe</h3><p>Te lo llevamos a tu casa o lo recoges en tienda.</p></div>
+    </div>
+    <div class="calidad rev"><span>★ Calidad insuperable</span><span>✓ Asesoría personalizada</span><span>✓ Entrega a domicilio</span></div>
+    <div class="pagos rev" aria-label="Formas de pago"><span>Tarjeta de crédito y débito</span><span>Meses sin intereses</span><span>Transferencia</span><span>Efectivo en OXXO</span></div>
+    <p class="nota-pago rev">El pago en línea se activa al conectar la pasarela de pagos de Quality. Mientras tanto, Sil te ayuda a apartar por WhatsApp.</p>
+  </div>
+</section>
+
+
+<section class="ayuda" id="silvia">
+  <div class="wrap ayuda-in">
+    <div class="ayuda-av rev" aria-hidden="true"><svg viewBox="0 0 40 40" width="140" height="140" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c9a45c"/><path d="M9 31c1-6 5-9 11-9s10 3 11 9a19 19 0 0 1-22 0z" fill="#14352b"/><path d="M11 19c0-7 4-11 9-11s9 4 9 11c0 3-1 6-2 7-1-5-3-9-7-9s-6 4-7 9c-1-1-2-4-2-7z" fill="#3e2a1d"/><circle cx="20" cy="17" r="5.5" fill="#f3d9bf"/><path d="M12 18a8 8 0 0 1 16 0" stroke="#14352b" stroke-width="1.6" fill="none"/><rect x="26.5" y="17" width="3" height="5" rx="1.5" fill="#14352b"/><path d="M28 22q0 4-5 4" stroke="#14352b" stroke-width="1.2" fill="none"/></svg></div>
+    <div class="rev d1">
+      <p class="kicker" style="text-align:left">¿Tienes dudas?</p>
+      <h2 class="titulo" style="text-align:left">Hola, soy Sil</h2>
+      <p style="color:var(--gris);margin-bottom:16px">Puedes conversar conmigo en tiempo real, a cualquier hora. Te ayudo con medidas, colores, entregas, formas de pago y apartados.</p>
+      <div class="ops ayuda-ops">
+        <button type="button" onclick="pedir('Formas de pago')">¿Cómo puedo pagar?</button>
+        <button type="button" onclick="pedir('Entregas')">¿Hacen entregas?</button>
+        <button type="button" onclick="pedir('Promociones')">Promociones de Navidad</button>
+        <button type="button" onclick="pedir('Sucursales')">¿Dónde están?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sucursales">
+  <div class="wrap">
+    <p class="kicker rev">Visítanos</p>
+    <h2 class="titulo rev">Nuestras tiendas</h2>
+    <p class="sub rev">Ven a sentarte en tu próxima sala.</p>
+    <div class="sucs">
+      <div class="suc rev">
+        <h3>Celaya</h3>
+        <p id="dir-celaya">12 de Octubre s/n, Nuevo Celaya, Gto.</p>
+        <p>Lunes a domingo, 9:00 a 20:00 h</p>
+        <div class="acc">
+          <a class="btn btn-verde" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Quality+Muebles+12+de+Octubre+Nuevo+Celaya">📍 Cómo llegar</a>
+          <button class="btn btn-oro" onclick="wa('Celaya','Hola, quiero información de Quality Muebles Celaya.')">WhatsApp</button>
+        </div>
+      </div>
+      <div class="suc rev d1">
+        <h3>León</h3>
+        <p id="dir-leon">Blvd. Juan Alonso de Torres 1315, Presidentes de México, León, Gto.</p>
+        <p>Pregunta por nuestro horario</p>
+        <div class="acc">
+          <a class="btn btn-verde" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Quality+Muebles+Blvd+Juan+Alonso+de+Torres+1315+Leon">📍 Cómo llegar</a>
+          <button class="btn btn-oro" onclick="wa('León','Hola, quiero información de Quality Muebles León.')">WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prop" id="propuesta">
+  <div class="wrap">
+    <p class="kicker rev">Propuesta para Quality Muebles · PiconT Digital</p>
+    <h2 class="titulo rev">Lo que este sitio va a hacer por tu negocio</h2>
+    <p class="sub rev">Esto es un demo. Cuando nos pases tu información, cada parte queda conectada y vendiendo.</p>
+    <div class="prop-grid">
+      <div class="prop-c rev"><span class="n">1</span><h3>Sil, asesora virtual que vende</h3>
+        <p>Atiende las 24 horas en la página y en WhatsApp con la información real de Quality:</p>
+        <ul><li>Responde precios, medidas, colores y existencias.</li><li>Recomienda piezas según el espacio del cliente.</li><li>Cotiza, aparta y manda el enlace de pago para cerrar la venta.</li><li>Pasa la conversación a un vendedor cuando el cliente lo pide.</li></ul></div>
+      <div class="prop-c rev d1"><span class="n">2</span><h3>Captación de compradores</h3>
+        <p>Cada persona interesada queda registrada para darle seguimiento:</p>
+        <ul><li>Nombre, teléfono, ciudad y mueble que le interesa.</li><li>Aviso inmediato al vendedor de Celaya o de León.</li><li>Recordatorios y promociones por WhatsApp a quien no compró.</li><li>Anuncios en Facebook e Instagram que llevan directo al chat.</li></ul></div>
+      <div class="prop-c rev d2"><span class="n">3</span><h3>Pasarela de pagos</h3>
+        <p>El cliente paga en línea sin salir de la página:</p>
+        <ul><li>Tarjeta de crédito y débito.</li><li>Meses sin intereses.</li><li>Transferencia SPEI.</li><li>Efectivo en OXXO.</li><li>Confirmación automática del pago y del pedido.</li></ul></div>
+      <div class="prop-c rev d3"><span class="n">4</span><h3>Catálogo inmersivo</h3>
+        <p>Cada mueble con giro de 360°, vista desde arriba, medidas reales y la calculadora «¿Cabe en tu espacio?», hecho con fotos de tus piezas reales.</p></div>
+    </div>
+    <div class="prop-nec rev">
+      <h3>Lo que necesitamos de ti, Cristian, para dejarlo funcionando</h3>
+      <ul>
+        <li>Logotipo original, de preferencia en archivo vectorial.</li>
+        <li>Catálogo con precios, medidas, colores y materiales.</li>
+        <li>Fotos de cada mueble: frente, lado, atrás y arriba (o un video girando alrededor).</li>
+        <li>Número de WhatsApp de cada tienda (Celaya y León).</li>
+        <li>Direcciones y horarios confirmados.</li>
+        <li>Promociones de temporada y políticas de entrega, apartado y garantía.</li>
+        <li>Datos fiscales de la empresa para abrir la cuenta de cobro en la pasarela.</li>
+        <li>Dominio propio (por ejemplo, qualitymuebles.com.mx) o lo registramos juntos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:#fff">Quality Muebles</b> · Celaya y León, Guanajuato
+      <small>Imágenes de ambientación de referencia; muebles de muestra (Freepik / IA). Precios y promociones sujetos a disponibilidad en tienda.</small>
+    </div>
+    <div class="creado">Creado por <em>PiconT</em></div>
+  </div>
+</footer>
+
+<!-- Botones flotantes -->
+<div class="fab">
+  <button class="burbuja silvita" id="burbuja" onclick="abrirChat()"><span class="sv-cara" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#c9a45c"/><path d="M9 31c1-6 5-9 11-9s10 3 11 9a19 19 0 0 1-22 0z" fill="#14352b"/><path d="M11 19c0-7 4-11 9-11s9 4 9 11c0 3-1 6-2 7-1-5-3-9-7-9s-6 4-7 9c-1-1-2-4-2-7z" fill="#3e2a1d"/><circle cx="20" cy="17" r="5.5" fill="#f3d9bf"/><path d="M17.6 18.6q2.4 2 4.8 0" stroke="#9e2a2b" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></span><span><b>Conversa con Sil</b><small>nuestra asesora de Quality Muebles 😊</small></span></button>
+  <button class="fab-btn fab-wa" aria-label="WhatsApp" onclick="wa('Celaya','Hola, vi su página y quiero información de sus muebles.')">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </button>
+  <button class="fab-btn fab-chat" aria-label="Hablar con Sil" onclick="abrirChat()">💬</button>
+</div>
+
+<div class="chat" id="chat" role="dialog" aria-label="Chat con Sil, asistente de Quality Muebles">
+  <div class="chat-top">
+    <div class="av"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c9a45c"/><path d="M9 31c1-6 5-9 11-9s10 3 11 9a19 19 0 0 1-22 0z" fill="#14352b"/><path d="M11 19c0-7 4-11 9-11s9 4 9 11c0 3-1 6-2 7-1-5-3-9-7-9s-6 4-7 9c-1-1-2-4-2-7z" fill="#3e2a1d"/><circle cx="20" cy="17" r="5.5" fill="#f3d9bf"/><path d="M12 18a8 8 0 0 1 16 0" stroke="#14352b" stroke-width="1.6" fill="none"/><rect x="26.5" y="17" width="3" height="5" rx="1.5" fill="#14352b"/><path d="M28 22q0 4-5 4" stroke="#14352b" stroke-width="1.2" fill="none"/></svg></div>
+    <div><b>Sil</b><small>Asistente virtual · En línea</small></div>
+    <button onclick="cerrarChat()" aria-label="Cerrar">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <form class="chat-in" onsubmit="enviar(event)">
+    <input id="txt" autocomplete="off" placeholder="Escribe tu mensaje…">
+    <button aria-label="Enviar">➤</button>
+  </form>
+</div>
+
+<script type="application/json" id="f360">{"sillon": ["019_75e0b2f9a4.webp", "020_fa5ee9711b.webp", "021_e4f908d491.webp", "022_c4e70b8403.webp", "023_87dd4a5523.webp", "024_b363b61d01.webp", "025_8df10270ef.webp", "026_b2129b53a4.webp", "027_c40fe7ba04.webp", "028_3ef023fc61.webp", "029_1a7470b2b4.webp", "030_cc7fb83132.webp", "031_2095974966.webp", "032_c373349141.webp", "033_82972438bb.webp", "034_7fe521fac7.webp", "035_0fd91297a5.webp", "036_4cc23b3f43.webp", "037_b577deafd4.webp", "038_501dfa7bc5.webp", "039_adca488ab5.webp", "040_6064fea872.webp", "041_97bb622a24.webp", "042_9300158c50.webp", "043_8143061f53.webp"], "sala_blanco": ["044_e665ce891a.webp", "045_73087258c3.webp", "046_26af92533c.webp", "047_e7da6b39e5.webp", "048_310a7c6864.webp", "049_932bbb13f1.webp", "050_8d7fc944c2.webp", "051_4bfe9f4e62.webp", "052_a623e0212e.webp", "053_cbc49e9fd1.webp", "054_395485260e.webp", "055_a63bdeb8dd.webp", "056_d45eed53cf.webp", "057_2f684438ff.webp", "058_3d4473986f.webp", "059_bdcc901fb3.webp", "060_ba68e1bd2a.webp", "061_6bc6d6ecf6.webp", "062_2c13ea7ed2.webp", "063_b65ada81ad.webp", "064_42c5aa9a48.webp", "065_5e4ec8919a.webp", "066_42db814883.webp", "067_4e4738fb72.webp"], "sala_azul": ["068_3ca7b245c7.webp", "069_b913d3adf8.webp", "070_f73dad8755.webp", "071_96f9b3ba4b.webp", "072_2ba5454da3.webp", "073_8a270cba92.webp", "074_6cd42d6e1a.webp", "075_307a5d97d1.webp", "076_1885303747.webp", "077_c820b03e13.webp", "078_74c15ab92d.webp", "079_5e9390b232.webp", "080_58cc911703.webp", "081_69b0cdb20d.webp", "082_057a605f8e.webp", "083_681f0068a6.webp", "084_abd3257739.webp", "085_31f2471c78.webp", "086_71e0219ec5.webp", "087_e584717149.webp", "088_b582170fe5.webp", "089_ea4bc51214.webp", "090_a860cc99d4.webp", "091_0fb4768445.webp"]}</script>
+<script>
+/* ===== CONFIGURACIÓN: confirmar con Cristian antes de publicar ===== */
+const CONFIG = {
+  whatsapp: { "Celaya": "524612467948", "León": "524612467948" }, // número de León: pendiente
+  navidad: "2026-12-24T00:00:00-06:00"
+};
+
+/* Cuenta regresiva a Nochebuena */
+function tick(){
+  const d = new Date(CONFIG.navidad) - new Date();
+  const el = document.getElementById('count');
+  if (d <= 0){ el.innerHTML = '<span>¡Feliz Navidad!</span>'; return; }
+  const v = [Math.floor(d/864e5), Math.floor(d/36e5)%24, Math.floor(d/6e4)%60, Math.floor(d/1e3)%60];
+  const l = ['DÍAS','HRS','MIN','SEG'];
+  el.innerHTML = v.map((n,i)=>`<span>${String(n).padStart(2,'0')}<small>${l[i]}</small></span>`).join('');
+}
+tick(); setInterval(tick,1000);
+
+
+/* Encuadre de la portada en celular */
+{const sv=document.querySelector('.escena svg');const enc=()=>{if(innerWidth<=700){sv.setAttribute('viewBox','300 300 720 400');sv.setAttribute('preserveAspectRatio','xMidYMax meet')}else{sv.setAttribute('viewBox','0 0 1200 700');sv.setAttribute('preserveAspectRatio','xMidYMax slice')}};enc();addEventListener('resize',enc)}
+/* Muebles que cambian en la portada */
+{const ms=[...document.querySelectorAll('.mueble')],et=document.getElementById('etiqueta'),tt=document.getElementById('etq-t'),nm=[["Sala Gala", "Blanco hueso"], ["Sala Gala", "Azul rey"], ["Comedor Quality", "Madera natural"], ["Sillón Quality", "Mostaza"], ["Silla Quality", "Piel negra"]];let k=0;
+setInterval(()=>{ms[k].classList.remove('on');et.classList.add('fuera');k=(k+1)%ms.length;setTimeout(()=>{ms[k].classList.add('on');tt.innerHTML=nm[k][0]+' · <tspan fill="#e6c98d">'+nm[k][1]+'</tspan>';et.classList.remove('fuera')},700)},4800)}
+/* Sala de exhibición */
+{const src=[...document.querySelectorAll('.mueble')].map(e=>e.getAttribute('href'));
+const P=[
+ {n:'Sala Gala',r360:true,c:[['Blanco hueso','#efe8dc',0,'sala_blanco'],['Azul rey','#2b45ad',1,'sala_azul']],m:'Ejemplo: 190 × 90 × 80 cm',a:190,f:90,al:80,s:'sofa',mat:'Ejemplo: tela texturizada y base de madera de encino',i:'Sala familiar o estancia; dos o tres plazas'},
+ {n:'Comedor Quality',c:[['Madera natural','#b9895a',2]],m:'Ejemplo: mesa redonda de 110 cm de diámetro',a:200,f:110,al:76,s:'comedor',mat:'Ejemplo: madera natural y sillas tapizadas en piel sintética',i:'Comedor de 2 a 4 personas, cenas de fin de año'},
+ {n:'Sillón Quality',r360:true,c:[['Mostaza','#c9b23a',3,'sillon']],m:'Ejemplo: 70 × 78 × 80 cm',a:70,f:78,al:80,s:'sillon',mat:'Ejemplo: tela texturizada y brazos de madera',i:'Rincón de lectura, recámara o estancia'},
+ {n:'Silla Quality',c:[['Piel negra','#222',4]],m:'Ejemplo: 45 × 50 cm, altura de asiento 65 cm',a:45,f:50,al:95,s:'silla',mat:'Ejemplo: madera y asiento en piel sintética',i:'Barra de cocina o desayunador'}];
+const g=document.getElementById('giro'),rng=document.getElementById('p-ang');let cur=null,ang=0,pi=0,ci=0;
+const imgs=src.map(s=>{const im=new Image();im.src=s;im.alt='';im.className='sal';im.draggable=false;g.insertBefore(im,g.querySelector('.mano'));return im});
+function pon(){imgs.forEach(im=>{im.style.transform='translateX(-50%)'});medir()}
+function ver(p,c){pi=p;ci=c;const d=P[p],col=d.c[c];
+ document.querySelectorAll('#piezas button').forEach((b,i)=>b.classList.toggle('on',i===p));
+ document.getElementById('p-nombre').textContent=d.n;document.getElementById('p-color').textContent=col[0];
+ document.getElementById('p-medidas').textContent=d.m;document.getElementById('p-mat').textContent=d.mat;document.getElementById('p-ideal').textContent=d.i;
+ const cs=document.getElementById('p-colores');cs.innerHTML='';d.c.forEach((x,j)=>{const b=document.createElement('button');b.style.background=x[1];b.title=x[0];b.setAttribute('aria-label','Color '+x[0]);if(j===c)b.className='on';b.onclick=()=>ver(p,j);cs.appendChild(b)});
+ imgs.forEach((im,k)=>im.classList.toggle('sal',k!==col[2]));}
+const pz=document.getElementById('piezas');P.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d.n;b.onclick=()=>{ver(i,0)};pz.appendChild(b)});
+ver(0,0);pon();
+let x0=null,a0=0,quieto=0;
+g.addEventListener('pointerdown',e=>{x0=e.clientX;a0=ang;quieto=Date.now()+1e9;g.setPointerCapture(e.pointerId)});
+g.addEventListener('pointermove',e=>{if(x0===null)return;});
+g.addEventListener('pointerup',()=>{x0=null;quieto=Date.now()+4000});
+rng.oninput=()=>{ang=+rng.value;quieto=Date.now()+4000;pon()};
+
+ /* Vista desde arriba a escala */
+ const pl=document.getElementById('planta');
+ function planta(){const d=P[pi],W=420,H=300,es=Math.min((W-150)/d.a,(H-90)/d.f),w=d.a*es,f=d.f*es,x=(W-w)/2-18,y=(H-f)/2,c=d.c[ci][1];
+  let g='';for(let i=0;i<=W;i+=50*es)g+=`<line x1="${i}" y1="0" x2="${i}" y2="${H}"/>`;for(let j=0;j<=H;j+=50*es)g+=`<line x1="0" y1="${j}" x2="${W}" y2="${j}"/>`;
+  let pieza='';
+  if(d.s==='sofa')pieza=`<rect x="${x}" y="${y}" width="${w}" height="${f}" rx="10" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${f*.28}" rx="8" fill="#000" opacity=".18"/><rect x="${x}" y="${y}" width="${w*.12}" height="${f}" rx="8" fill="#000" opacity=".14"/><rect x="${x+w*.88}" y="${y}" width="${w*.12}" height="${f}" rx="8" fill="#000" opacity=".14"/><line x1="${x+w/2}" y1="${y+f*.3}" x2="${x+w/2}" y2="${y+f}" stroke="#000" opacity=".2"/>`;
+  else if(d.s==='comedor'){const r=55*es;pieza=`<circle cx="${x+w/2}" cy="${H/2}" r="${r}" fill="#b9895a"/><rect x="${x}" y="${H/2-22*es}" width="${45*es}" height="${44*es}" rx="6" fill="#333"/><rect x="${x+w-45*es}" y="${H/2-22*es}" width="${45*es}" height="${44*es}" rx="6" fill="#333"/>`}
+  else pieza=`<rect x="${x}" y="${y}" width="${w}" height="${f}" rx="10" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${f*.25}" rx="8" fill="#000" opacity=".2"/>`;
+  pl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vista desde arriba: ${d.a} por ${d.f} centímetros"><g stroke="rgba(230,201,141,.12)">${g}</g>${pieza}
+  <g stroke="#e6c98d" fill="#e6c98d" font-family="Nunito,sans-serif" font-size="13" font-weight="700"><line x1="${x}" y1="${y-18}" x2="${x+w}" y2="${y-18}"/><line x1="${x}" y1="${y-24}" x2="${x}" y2="${y-12}"/><line x1="${x+w}" y1="${y-24}" x2="${x+w}" y2="${y-12}"/><text x="${W/2}" y="${y-26}" text-anchor="middle" stroke="none">${d.a} cm</text>
+  <line x1="${x+w+18}" y1="${y}" x2="${x+w+18}" y2="${y+f}"/><line x1="${x+w+12}" y1="${y}" x2="${x+w+24}" y2="${y}"/><line x1="${x+w+12}" y1="${y+f}" x2="${x+w+24}" y2="${y+f}"/><text x="${x+w+30}" y="${y+f/2+4}" stroke="none">${d.f} cm</text></g>
+  <text x="${W-8}" y="${H-8}" text-anchor="end" fill="rgba(247,242,234,.55)" font-size="11" font-family="Nunito,sans-serif">Cada cuadro = 50 cm</text></svg>`;cabe()}
+ const ea=document.getElementById('e-an'),ef=document.getElementById('e-fo'),er=document.getElementById('e-res');
+ function cabe(){const a=+ea.value,f=+ef.value,d=P[pi];if(!a||!f){er.textContent='Mide tu espacio y escríbelo en centímetros.';return}
+  const ok=(a>=d.a&&f>=d.f)||(a>=d.f&&f>=d.a);er.textContent=ok?`✓ Sí cabe. Te sobran ${Math.max(a-d.a,0)} cm de ancho y ${Math.max(f-d.f,0)} cm de fondo.`:`✗ No cabe: la pieza mide ${d.a} × ${d.f} cm. Pregúntale a Sil por otra medida.`;er.style.color=ok?'#9ef0c0':'#ffb3b3'}
+ ea.oninput=cabe;ef.oninput=cabe;
+ const vf=document.getElementById('v-frente'),va=document.getElementById('v-arriba'),mano=document.getElementById('mano');
+ vf.onclick=()=>{g.classList.remove('arriba');vf.classList.add('on');va.classList.remove('on');mano.style.visibility=''};
+ va.onclick=()=>{g.classList.add('arriba');va.classList.add('on');vf.classList.remove('on');mano.style.visibility='hidden';planta()};
+ const _ver=ver;ver=function(p,c){_ver(p,c);planta();setTimeout(medir,750)};ver(pi,ci);
+ /* Cotas en la vista de frente: de pata a pata y altura */
+ function medir(){const sv=document.getElementById('cotas');if(!sv)return;const d=P[pi],im=d.r360&&typeof rot!=='undefined'?rot:imgs[d.c[ci][2]];if(!im||!im.complete||!im.naturalWidth){im&&im.addEventListener('load',medir,{once:true});return}
+  const gr=g.getBoundingClientRect(),r=im.getBoundingClientRect(),x1=r.left-gr.left,x2=r.right-gr.left,y1=r.top-gr.top,y2=r.bottom-gr.top,yb=y2+18,xr=x2+16;
+  sv.innerHTML=`<g stroke="#e6c98d" stroke-width="1.5" fill="#e6c98d" font-family="Nunito,sans-serif" font-size="13" font-weight="700">
+  <line x1="${x1}" y1="${yb}" x2="${x2}" y2="${yb}"/><line x1="${x1}" y1="${yb-6}" x2="${x1}" y2="${yb+6}"/><line x1="${x2}" y1="${yb-6}" x2="${x2}" y2="${yb+6}"/>
+  <rect x="${(x1+x2)/2-58}" y="${yb-11}" width="116" height="22" rx="11" fill="#0f2b22" stroke="none"/><text x="${(x1+x2)/2}" y="${yb+5}" text-anchor="middle" stroke="none">Ancho ${d.a} cm</text>
+  <line x1="${xr}" y1="${y1}" x2="${xr}" y2="${y2}"/><line x1="${xr-6}" y1="${y1}" x2="${xr+6}" y2="${y1}"/><line x1="${xr-6}" y1="${y2}" x2="${xr+6}" y2="${y2}"/>
+  <text x="${xr+8}" y="${(y1+y2)/2+4}" stroke="none">${d.al} cm</text></g>`}
+ addEventListener('resize',medir);
+ /* Giro de 360° real (cuadros de video) */
+ const FS=JSON.parse(document.getElementById('f360').textContent);var rot=new Image();rot.alt='Mueble girando 360 grados';rot.draggable=false;rot.className='sal';g.insertBefore(rot,g.querySelector('.mano'));
+ Object.values(FS).forEach(a=>a.forEach(s=>{const i=new Image();i.src=s}));let F=FS.sillon,fi=0,auto=null;
+ const manoTxt=mano.querySelector('span');
+ function cuadro(k){fi=((k%F.length)+F.length)%F.length;rot.src=F[fi];rng.value=fi;document.getElementById('cotas').style.opacity=(fi===0)?1:0}
+ function giro360(on){rot.classList.toggle('sal',!on);if(on){F=FS[P[pi].c[ci][3]];imgs.forEach(im=>im.classList.add('sal'));rng.hidden=false;rng.min=0;rng.max=F.length-1;manoTxt.textContent='↔ Arrastra o desliza para girar 360°';arrancar()}else{rng.hidden=true;manoTxt.textContent='Giro de 360° en Sala Gala y Sillón Quality';parar();document.getElementById('cotas').style.opacity=1}}
+ function arrancar(){parar();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;auto=setInterval(()=>{if(Date.now()<quieto)return;cuadro(fi+1);if(fi===0)quieto=Date.now()+2500},170)}
+ function parar(){if(auto)clearInterval(auto);auto=null}
+ let gx=null,gf=0;
+ g.addEventListener('pointerdown',e=>{if(!P[pi].r360)return;gx=e.clientX;gf=fi});
+ g.addEventListener('pointermove',e=>{if(gx===null||!P[pi].r360)return;cuadro(gf+Math.round((e.clientX-gx)/16))});
+ addEventListener('pointerup',()=>{gx=null});
+ rng.addEventListener('input',()=>{if(P[pi].r360)cuadro(+rng.value)});
+ rot.style.transform='translateX(-50%)';
+ const _ver2=ver;ver=function(p,c){_ver2(p,c);giro360(!!P[p].r360);if(P[p].r360)setTimeout(()=>{cuadro(0);medir()},60)};ver(pi,ci);
+document.getElementById('p-apartar').onclick=()=>pedir(P[pi].n+' ('+P[pi].c[ci][0]+')');}
+/* Nieve (portada y colección) */
+function nieve(cv){const cx=cv.getContext('2d');let copos=[];
+ function tam(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;copos=Array.from({length:Math.round(Math.min(50,cv.width/26))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.6,v:Math.random()*.7+.3,o:Math.random()*Math.PI*2}))}
+ function nevar(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.7)';
+  copos.forEach(c=>{c.y+=c.v;c.o+=.01;c.x+=Math.sin(c.o)*.4;if(c.y>cv.height){c.y=-5;c.x=Math.random()*cv.width}cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()});requestAnimationFrame(nevar)}
+ tam();nevar();addEventListener('resize',tam)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#nieve,.nieve2').forEach(nieve);
+
+/* Aparición al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ver'); io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+
+/* WhatsApp */
+function wa(suc,msg){window.open(`https://wa.me/${CONFIG.whatsapp[suc]}?text=${encodeURIComponent(msg)}`,'_blank')}
+
+/* ===== Chat ===== */
+const msgs=document.getElementById('msgs'), chat=document.getElementById('chat');
+const lead={producto:'',ciudad:'',nombre:''}; let paso='inicio', iniciado=false;
+setTimeout(()=>{const b=document.getElementById('burbuja'); if(b) b.style.display='none'},9000);
+
+function abrirChat(){chat.classList.add('abierto'); document.getElementById('burbuja').style.display='none';
+  if(!iniciado){iniciado=true; bot('¡Hola! 👋 Soy Sil, la asistente virtual de Quality Muebles. Te ayudo a encontrar tu mueble para esta Navidad.',()=>bot('¿Qué estás buscando?',null,['Salas','Comedores','Recámaras','Sillones','Promociones','Sucursales']))}}
+function cerrarChat(){chat.classList.remove('abierto')}
+function pedir(p){abrirChat(); setTimeout(()=>elegir(p),iniciado?200:1800)}
+
+function poner(t,quien){const d=document.createElement('div'); d.className='m '+quien; d.textContent=t; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight}
+function bot(t,despues,opciones){
+  const e=document.createElement('div'); e.className='escribe'; e.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(e); msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{e.remove(); poner(t,'bot'); if(opciones) botones(opciones); if(despues) despues()},700+Math.min(t.length*12,900));
+}
+function botones(lista){const d=document.createElement('div'); d.className='ops';
+  lista.forEach(o=>{const b=document.createElement('button'); b.type='button'; b.textContent=o; b.onclick=()=>{d.remove(); elegir(o)}; d.appendChild(b)});
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight}
+
+function elegir(o){
+  poner(o,'yo');
+  if(o==='Sucursales'){bot('Estamos en Celaya (12 de Octubre s/n, Nuevo Celaya) y en León (Blvd. Juan Alonso de Torres 1315). ¿Quieres que te atiendan por WhatsApp?',null,['Celaya','León']); paso='ciudad'; lead.producto=lead.producto||'Información general'; return}
+  if(paso==='ciudad' && (o==='Celaya'||o==='León')){lead.ciudad=o; paso='nombre'; bot('¡Perfecto! ¿Cómo te llamas?'); return}
+  if(o==='Formas de pago'){lead.producto='Formas de pago';bot('Puedes pagar con tarjeta de crédito o débito, a meses sin intereses (según promoción vigente), por transferencia o en efectivo. Un asesor te confirma las opciones. ¿Qué tienda te queda más cerca?',null,['Celaya','León']);paso='ciudad';return}
+  if(o==='Entregas'){lead.producto='Entregas a domicilio';bot('Sí hacemos entregas a domicilio; el costo y la fecha dependen de tu zona. ¿Desde qué tienda te atendemos?',null,['Celaya','León']);paso='ciudad';return}
+  if(o==='Promociones'||o==='Promociones de Navidad'){lead.producto='Promociones de Navidad'; bot('Tenemos promociones de temporada en tienda. Un asesor te comparte las vigentes. ¿Qué tienda te queda más cerca?',null,['Celaya','León']); paso='ciudad'; return}
+  lead.producto=o; paso='ciudad';
+  bot(`¡Buena elección! Te mandamos fotos, medidas y precios de ${o.toLowerCase()} por WhatsApp. ¿Qué tienda te queda más cerca?`,null,['Celaya','León']);
+}
+function enviar(ev){ev.preventDefault(); const i=document.getElementById('txt'), t=i.value.trim(); if(!t) return; i.value='';
+  if(paso==='nombre'){poner(t,'yo'); lead.nombre=t; paso='fin';
+    bot(`Gracias, ${t}. Te paso con un asesor de Quality ${lead.ciudad} por WhatsApp para darte precio y disponibilidad.`,()=>{
+      const d=document.createElement('div'); d.className='ops'; const b=document.createElement('button'); b.type='button'; b.textContent='Abrir WhatsApp 💬';
+      b.onclick=()=>wa(lead.ciudad,`Hola, soy ${lead.nombre}. Vi su página y me interesa: ${lead.producto}. ¿Me pueden dar precio y disponibilidad?`);
+      d.appendChild(b); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight});
+    return}
+  poner(t,'yo'); const s=t.toLowerCase();
+  const map=[['sala','Salas'],['comedor','Comedores'],['recámara','Recámaras'],['recamara','Recámaras'],['cama','Recámaras'],['sillón','Sillones'],['sillon','Sillones'],['promo','Promociones'],['descuento','Promociones'],['dónde','Sucursales'],['donde','Sucursales'],['dirección','Sucursales'],['ubic','Sucursales']];
+  const hit=map.find(([k])=>s.includes(k));
+  if(hit){msgs.lastChild.remove(); elegir(hit[1]); return}
+  if(paso==='ciudad'){bot('¿En cuál tienda te atendemos?',null,['Celaya','León']); return}
+  bot('Con gusto te ayudo. Elige una opción y te conecto con un asesor:',null,['Salas','Comedores','Recámaras','Sillones','Promociones','Sucursales']);
+}
+</script>
+
+<script>
+/* Bienvenida estilo HES */
+(function(){var d=document.getElementById('intro');if(!d)return;var k='qmIntro',seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){d.remove();return}
+try{sessionStorage.setItem(k,'1')}catch(e){}document.documentElement.classList.add('con-intro');
+var hecho=false;function fin(){if(hecho)return;hecho=true;d.classList.add('fuera');document.documentElement.classList.remove('con-intro');setTimeout(function(){d.remove()},750)}
+d.onclick=fin;setTimeout(fin,4000)})();
+/* Carol of the Bells (Shchedryk, M. Leontovych, 1916, dominio público), campanitas sintetizadas */
+const CAROL=(function(){let ctx,out,sonando=false,yaSono=false,fin=null;
+const N={D3:146.83,Eb3:155.56,F3:174.61,G3:196,G4:392,A4:440,Bb4:466.16,C5:523.25,D5:587.33,G5:783.99};
+function campana(t,f,dur,v){[[1,1],[2.01,.32],[3.0,.14],[4.18,.07]].forEach(([m,a])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur/(m>1?m*.8:1));o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.1)})}
+function toca(){ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+out=ctx.createGain();out.gain.value=.0001;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;out.connect(lp);lp.connect(ctx.destination);
+const t0=ctx.currentTime+.08,q=.3;out.gain.exponentialRampToValueAtTime(.22,t0+.05);
+const fig=[['Bb4',0,q],['A4',q,q/2],['Bb4',q*1.5,q/2],['G4',q*2,q]],alta=[['D5',0,q],['C5',q,q/2],['D5',q*1.5,q/2],['Bb4',q*2,q]],bajos=['G3','G3','G3','G3','G3','F3','Eb3','D3'];
+for(let c=0;c<8;c++){const tb=t0+c*q*3;fig.forEach(([n,d])=>campana(tb+d,N[n],1.1,.5));if(c>=4)alta.forEach(([n,d])=>campana(tb+d,N[n],1.2,.32));campana(tb,N[bajos[c]],2.2,.35)}
+const tf=t0+8*q*3;[['G4',0],['Bb4',.14],['D5',.28],['G5',.46]].forEach(([n,d])=>campana(tf+d,N[n],2.6,.5));campana(tf,N.G3,3,.4);
+out.gain.setValueAtTime(.22,tf+1.6);out.gain.exponentialRampToValueAtTime(.0001,tf+3.2);
+sonando=true;yaSono=true;marca(true);clearTimeout(fin);fin=setTimeout(()=>{sonando=false;marca(false)},(tf-ctx.currentTime+3.3)*1000)}
+function calla(){if(out){out.gain.cancelScheduledValues(ctx.currentTime);out.gain.setValueAtTime(out.gain.value,ctx.currentTime);out.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.25)}sonando=false;marca(false)}
+function marca(on){const b=document.getElementById('son');if(b){b.classList.toggle('on',on);document.getElementById('son-t').textContent=on?'Silenciar':'Música'}}
+function primero(e){if(e&&e.target&&e.target.closest&&e.target.closest('#son'))return;quitar();if(!yaSono)try{toca()}catch(_){}}
+function quitar(){['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,primero,true))}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,primero,true));
+return{toggle(){quitar();sonando?calla():toca()}}})();
+</script>
+</body>
+</html>
